@@ -125,6 +125,42 @@ Only complete bounded pages and timestamps within the dispatch window are
 considered for diagnostics. Clock skew or an incomplete page can reduce the
 available evidence. Never resend automatically.
 
+## Message content
+
+Messages returned by `messages history`, `messages thread` and `workflow read`
+carry three additive fields, each omitted when empty. A single message is read
+through its permalink or thread with `workflow read`, or from history. Bot and
+app posts often keep their content here rather than in `text`.
+
+- `attachments`: objects with `title`, `title_link`, `pretext`, `text`,
+  `fallback`, `fields` (`{title, value}`) and `blocks`.
+- `blocks`: `{type, text}` objects, also used for attachment-level blocks.
+- `content_truncated`: `true` when content in `attachments` or `blocks` was cut
+  or could not be projected. The message is then not complete.
+
+This is a fixed projection, never upstream JSON. `section` text is its text
+object followed by its field texts, one per line. `header` and `markdown` are
+their text.
+`context` joins its text elements with spaces and skips images. `rich_text`
+renders one line per section, quote, preformatted block or list item (list
+items start with `- `). Inside them text is verbatim, links are `<url|label>`
+or `<url>`, and users, channels, user groups and broadcasts are `<@ID>`,
+`<#ID>`, `<!subteam^ID>` and `<!here>`-style markers. Emoji are `:name:` and
+dates use their fallback. Any other block type has a `type` and no `text`,
+which does not set `content_truncated`. Images, buttons and other elements not
+named above are not projected. `mrkdwn` strings are copied, never interpreted.
+
+Each message has one budget of 8000 Unicode scalar values across all strings in
+`attachments` and `blocks`, including types and links, consumed by attachments
+first and then blocks; the value that exceeds it is cut. A message also holds
+at most 20 attachments, 50 blocks and 50 attachment fields, with block and
+field totals counted across the whole message. `text` is unchanged and not
+counted. A malformed shape is skipped and sets `content_truncated`; it does not
+fail the page. The bounds are exposed as `message_content_runes`,
+`message_attachments`, `message_blocks` and `message_fields` in contract limits.
+All of this content is Slack-controlled and covered by
+`meta.content_trust: "untrusted"`.
+
 ## File reads
 
 `files get FILE_ID --profile NAME --conversation-id ID --message-ts TS`

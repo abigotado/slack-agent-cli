@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+- Add bounded, fixed-shape `attachments`, `blocks` and `content_truncated`
+  fields to messages from history, thread and workflow reads, so bot and app
+  posts are readable. Content stays untrusted and no upstream JSON is passed
+  through.
+- Expose the new per-message content bounds in contract limits.
+
 ## [0.4.0] - 2026-11-05
 
 - Add workflow commands that resolve compatible profiles from local metadata,

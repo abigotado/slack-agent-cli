@@ -37,6 +37,8 @@ It parses supported Slack links, enrolls only the exact chat and reads one bound
 page (default 50; `--limit 25` when sufficient). A permalink selects its thread;
 query `thread_ts` selects the parent. Follow `meta.next_cursor` only as needed,
 using the same target/profile/limit. No read or enrollment confirmation is needed.
+Bot posts often carry their content in `attachments` and `blocks`, so read those
+besides `text`. If `content_truncated` is true, the message is not complete; say so.
 
 ## Send
 

@@ -74,14 +74,19 @@ type ConversationSummary struct {
 
 // Message is a minimal untrusted message projection.
 type Message struct {
-	Files      []File `json:"files,omitempty"`
-	Type       string `json:"type"`
-	User       string `json:"user,omitempty"`
-	BotID      string `json:"bot_id,omitempty"`
-	Text       string `json:"text"`
-	TS         string `json:"ts"`
-	ThreadTS   string `json:"thread_ts,omitempty"`
-	ReplyCount int    `json:"reply_count,omitempty"`
+	Files       []File       `json:"files,omitempty"`
+	Type        string       `json:"type"`
+	User        string       `json:"user,omitempty"`
+	BotID       string       `json:"bot_id,omitempty"`
+	Text        string       `json:"text"`
+	TS          string       `json:"ts"`
+	ThreadTS    string       `json:"thread_ts,omitempty"`
+	ReplyCount  int          `json:"reply_count,omitempty"`
+	Attachments []Attachment `json:"attachments,omitempty"`
+	Blocks      []Block      `json:"blocks,omitempty"`
+	// ContentTruncated reports attachment or block content that was cut or
+	// could not be projected.
+	ContentTruncated bool `json:"content_truncated,omitempty"`
 }
 
 // MessagePage is one bounded history or thread page.
