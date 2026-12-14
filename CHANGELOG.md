@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+- Add bounded, fixed-shape `attachments`, `blocks` and `content_truncated`
+  fields to messages from history, thread and workflow reads, so bot and app
+  posts are readable. Content stays untrusted and no upstream JSON is passed
+  through.
+- Expose the new per-message content bounds in contract limits.
+- Require Go 1.26.12 or newer for the `net/http` security fixes reported by
+  `GO-2026-6859`, `GO-2026-7049`, `GO-2026-7051` and `GO-2026-7052`.
+
 ## [0.4.0] - 2026-11-05
 
 - Add workflow commands that resolve compatible profiles from local metadata,

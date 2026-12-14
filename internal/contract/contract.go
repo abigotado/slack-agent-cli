@@ -13,6 +13,10 @@ const (
 	MaxTokenBytes              = 8 << 10
 	MaxMessageRunes            = 4_000
 	MaxMessageBytes            = 16 << 10
+	MaxMessageContentRunes     = 8_000
+	MaxMessageAttachments      = 20
+	MaxMessageBlocks           = 50
+	MaxMessageFields           = 50
 	MaxRequestBodyBytes        = 64 << 10
 	MaxCompressedResponseBytes = 2 << 20
 	MaxResponseBytes           = 8 << 20
@@ -91,6 +95,10 @@ type Limits struct {
 	NetworkDeadlineMS       int64 `json:"network_deadline_ms"`
 	WriteDeadlineMS         int64 `json:"write_deadline_ms"`
 	ReconcileDeadlineMS     int64 `json:"reconcile_deadline_ms"`
+	MessageContentRunes     int   `json:"message_content_runes"`
+	MessageAttachments      int   `json:"message_attachments"`
+	MessageBlocks           int   `json:"message_blocks"`
+	MessageFields           int   `json:"message_fields"`
 }
 
 // V1Limits returns a value copy of the frozen v1 bounds.
@@ -116,5 +124,9 @@ func V1Limits() Limits {
 		NetworkDeadlineMS:    NetworkDeadline.Milliseconds(),
 		WriteDeadlineMS:      WriteDeadline.Milliseconds(),
 		ReconcileDeadlineMS:  ReconcileDeadline.Milliseconds(),
+		MessageContentRunes:  MaxMessageContentRunes,
+		MessageAttachments:   MaxMessageAttachments,
+		MessageBlocks:        MaxMessageBlocks,
+		MessageFields:        MaxMessageFields,
 	}
 }

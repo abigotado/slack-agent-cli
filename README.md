@@ -58,7 +58,7 @@ prebuilt executable or invoke `/usr/bin/security`.
 
 ### Go
 
-Go 1.26.10 or newer:
+Go 1.26.12 or newer:
 
 ```sh
 go install github.com/abigotado/slack-agent-cli/cmd/slack-agent-cli@v0.3.2
@@ -376,6 +376,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before changing the machine, credential,
 transport, policy, or write-recovery boundary.
 
 ## Read and download attachments
+
+History and thread results also include bounded `attachments` and `blocks`
+projections; `content_truncated: true` means a message is not complete (see the
+[contract](docs/contract.md#message-content)).
 
 History and thread results include a typed `files` array. Use its file ID and
 the containing message timestamp with an explicitly selected profile:
