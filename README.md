@@ -61,7 +61,7 @@ prebuilt executable or invoke `/usr/bin/security`.
 Go 1.26.12 or newer:
 
 ```sh
-go install github.com/abigotado/slack-agent-cli/cmd/slack-agent-cli@v0.3.2
+go install github.com/abigotado/slack-agent-cli/cmd/slack-agent-cli@v0.5.0
 slack-agent-cli version
 ```
 
@@ -157,7 +157,7 @@ already supplies that consent. Humans see recipient/text, never hashes. Changed
 text/recipient requires fresh consent. Profile/generation drift stops the
 operation for review; generation-only rotation does not require duplicate
 recipient/text consent. These commands are
-available in source; the Skill includes a legacy bridge for installed 0.3.2.
+available since v0.4.0; the Skill includes a legacy bridge for installed 0.3.2.
 See [workflow behavior and question audit](docs/workflows.md) for commands,
 trusted-caller limitations and the existing-target-only legacy bridge.
 

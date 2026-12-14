@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [0.5.0] - 2026-12-14
 
 - Add bounded, fixed-shape `attachments`, `blocks` and `content_truncated`
   fields to messages from history, thread and workflow reads, so bot and app
@@ -124,6 +124,7 @@ All notable changes to this project are documented in this file.
 
 [0.3.0]: https://github.com/abigotado/slack-agent-cli/releases/tag/v0.3.0
 
+[0.5.0]: https://github.com/abigotado/slack-agent-cli/releases/tag/v0.5.0
 [0.4.0]: https://github.com/abigotado/slack-agent-cli/releases/tag/v0.4.0
 [0.3.2]: https://github.com/abigotado/slack-agent-cli/releases/tag/v0.3.2
 [0.3.1]: https://github.com/abigotado/slack-agent-cli/releases/tag/v0.3.1
