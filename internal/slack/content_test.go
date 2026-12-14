@@ -62,6 +62,10 @@ func TestHistoryProjectsBlockKitAsReadableText(t *testing.T) {
 			block: `{"type":"rich_text","elements":[{"type":"rich_text_section","elements":[{"type":"text","text":"intro"}]},` +
 				`{"type":"rich_text_list","style":"bullet","elements":[{"type":"rich_text_section","elements":[{"type":"text","text":"one"}]},{"type":"rich_text_section","elements":[{"type":"text","text":"two"}]}]},` +
 				`{"type":"rich_text_quote","elements":[{"type":"text","text":"quoted"}]},{"type":"rich_text_preformatted","elements":[{"type":"text","text":"code()"}]}]}`},
+		{name: "linked date keeps its url", kind: "rich_text", text: "<https://example.test/d|Dec 14> <https://example.test/e>",
+			block: richSection(`{"type":"date","timestamp":1,"format":"{date}","url":"https://example.test/d","fallback":"Dec 14"},{"type":"text","text":" "},{"type":"date","timestamp":1,"format":"{date}","url":"https://example.test/e"}`)},
+		{name: "date without url or fallback is flagged", kind: "rich_text", text: "kept", truncated: true,
+			block: richSection(`{"type":"date","timestamp":1,"format":"{date}"},{"type":"text","text":"kept"}`)},
 		{name: "unprojected block type keeps only its type", kind: "actions",
 			block: `{"type":"actions","elements":[{"type":"button","text":{"type":"plain_text","text":"Approve"}}]}`},
 		{name: "unknown inline element is flagged and the rest kept", kind: "rich_text", text: "kept", truncated: true,

@@ -146,7 +146,8 @@ renders one line per section, quote, preformatted block or list item (list
 items start with `- `). Inside them text is verbatim, links are `<url|label>`
 or `<url>`, and users, channels, user groups and broadcasts are `<@ID>`,
 `<#ID>`, `<!subteam^ID>` and `<!here>`-style markers. Emoji are `:name:` and
-dates use their fallback. Any other block type has a `type` and no `text`,
+dates use their fallback, or `<url|fallback>` / `<url>` when the date is a
+link. Any other block type has a `type` and no `text`,
 which does not set `content_truncated`. Images, buttons and other elements not
 named above are not projected. `mrkdwn` strings are copied, never interpreted.
 

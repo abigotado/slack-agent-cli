@@ -287,7 +287,13 @@ func (p *projector) inline(value any) string {
 	case "emoji":
 		return required("name", ":", ":")
 	case "date":
-		return required("fallback", "", "")
+		if p.str(element["url"]) == "" {
+			return required("fallback", "", "")
+		}
+		if label := p.str(element["fallback"]); label != "" {
+			return required("url", "<", "|"+label+">")
+		}
+		return required("url", "<", ">")
 	default:
 		p.truncated = true
 		return ""
