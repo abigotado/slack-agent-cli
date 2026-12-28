@@ -212,11 +212,11 @@ func TestAuthLoginTTYUsesHiddenInputAndNeverOutputsToken(t *testing.T) {
 	dependencies, store, api, stdout := newTestDependencies(t)
 	dependencies.TokenTTY = func() (string, error) { return "credential-sentinel", nil }
 	api.identity = slack.Identity{WorkspaceID: "T1", WorkspaceName: "Example", WorkspaceURL: "https://example.slack.com/", UserID: "U1", BotID: "B1"}
-	status := Run(context.Background(), []string{"auth", "login", "--profile", "bangr", "--token-kind", "bot", "--capability", "read", "--capability", "message-write", "--token-tty"}, dependencies)
+	status := Run(context.Background(), []string{"auth", "login", "--profile", "acme", "--token-kind", "bot", "--capability", "read", "--capability", "message-write", "--token-tty"}, dependencies)
 	if status != errx.OK {
 		t.Fatalf("status %d: %s", status, stdout.String())
 	}
-	if bytes.Contains(stdout.Bytes(), []byte("credential-sentinel")) || store.values["bangr"].Token != "credential-sentinel" {
+	if bytes.Contains(stdout.Bytes(), []byte("credential-sentinel")) || store.values["acme"].Token != "credential-sentinel" {
 		t.Fatal("TTY credential was leaked or not stored")
 	}
 }
@@ -241,7 +241,7 @@ func TestAuthLoginRejectsInvalidTokenPayloadBeforeNetwork(t *testing.T) {
 			t.Parallel()
 			dependencies, _, api, stdout := newTestDependencies(t)
 			test.configure(&dependencies)
-			args := []string{"auth", "login", "--profile", "bangr", "--token-kind", "bot", "--capability", "read", test.selector}
+			args := []string{"auth", "login", "--profile", "acme", "--token-kind", "bot", "--capability", "read", test.selector}
 			if exit := Run(context.Background(), args, dependencies); exit != errx.Usage {
 				t.Fatalf("exit=%d output=%q", exit, stdout.String())
 			}
@@ -261,9 +261,9 @@ func TestAuthLoginRejectsAmbiguousOrUnavailableTokenInputBeforeNetwork(t *testin
 		args []string
 		code string
 	}{
-		{[]string{"auth", "login", "--profile", "bangr", "--token-kind", "bot", "--capability", "read"}, "TOKEN_STDIN_REQUIRED"},
-		{[]string{"auth", "login", "--profile", "bangr", "--token-kind", "bot", "--capability", "read", "--token-stdin", "--token-tty"}, "TOKEN_INPUT_CONFLICT"},
-		{[]string{"auth", "login", "--profile", "bangr", "--token-kind", "bot", "--capability", "read", "--token-tty"}, "TOKEN_TTY_UNAVAILABLE"},
+		{[]string{"auth", "login", "--profile", "acme", "--token-kind", "bot", "--capability", "read"}, "TOKEN_STDIN_REQUIRED"},
+		{[]string{"auth", "login", "--profile", "acme", "--token-kind", "bot", "--capability", "read", "--token-stdin", "--token-tty"}, "TOKEN_INPUT_CONFLICT"},
+		{[]string{"auth", "login", "--profile", "acme", "--token-kind", "bot", "--capability", "read", "--token-tty"}, "TOKEN_TTY_UNAVAILABLE"},
 	} {
 		dependencies, _, api, stdout := newTestDependencies(t)
 		if exit := Run(context.Background(), test.args, dependencies); exit != errx.Usage {
@@ -297,7 +297,7 @@ func TestAuthLoginClassifiesTTYRecoveryFailuresBeforeNetwork(t *testing.T) {
 	} {
 		dependencies, _, api, stdout := newTestDependencies(t)
 		dependencies.TokenTTY = func() (string, error) { return "", test.err }
-		args := []string{"auth", "login", "--profile", "bangr", "--token-kind", "bot", "--capability", "read", "--token-tty"}
+		args := []string{"auth", "login", "--profile", "acme", "--token-kind", "bot", "--capability", "read", "--token-tty"}
 		if exit := Run(context.Background(), args, dependencies); exit != test.exit {
 			t.Fatalf("err=%v exit=%d output=%q", test.err, exit, stdout.String())
 		}
