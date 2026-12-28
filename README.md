@@ -100,7 +100,7 @@ Enter it directly into the hidden controlling-terminal prompt:
 
 ```sh
 slack-agent-cli auth login \
-  --profile bangr \
+  --profile acme \
   --token-kind user \
   --capability read \
   --capability message-write \
@@ -113,8 +113,8 @@ with another explicit profile name.
 
 ```sh
 slack-agent-cli auth list
-slack-agent-cli auth status --profile bangr
-slack-agent-cli auth status --profile bangr --check
+slack-agent-cli auth status --profile acme
+slack-agent-cli auth status --profile acme --check
 ```
 
 If Slack returns `SLACK_AUTH_REJECTED`, it rejected the credential used by that
@@ -177,7 +177,7 @@ token or grant scopes:
 
 ```sh
 slack-agent-cli auth login \
-  --profile bangr-user \
+  --profile acme-user \
   --token-kind user \
   --capability read \
   --token-tty
